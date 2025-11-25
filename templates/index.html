@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .container { width: 600px; margin: auto; }
+        img { width: 100%; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Expense Tracker with Visuals</h2>
+
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <label>Upload Expense CSV:</label><br><br>
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Process</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if table %}
+        <h3>Processed Data</h3>
+        {{ table | safe }}
+    {% endif %}
+
+    {% if charts %}
+        <h3>Charts</h3>
+        {% for c in charts %}
+            <img src="{{ c }}" />
+        {% endfor %}
+    {% endif %}
+
+    {% if excel %}
+        <br><br>
+        <a href="/download">Download Excel Report</a>
+    {% endif %}
+</div>
+
+</body>
+</html>
